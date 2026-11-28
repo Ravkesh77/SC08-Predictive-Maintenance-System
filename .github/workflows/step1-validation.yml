@@ -1,0 +1,27 @@
+
+name: Step 1 Validation
+
+on:
+  push:
+    branches:
+      - step-1-project-contract
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install pandas
+
+      - name: Run Step 1 validation
+        run: python src/validate_step1.py
