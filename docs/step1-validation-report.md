@@ -1,25 +1,27 @@
 
 # SC08 Step 1 Validation Report
 
-## Validation Status
+## Overall Result
 
-**Result:** STRUCTURAL VALIDATION PASSED
+**STRUCTURAL VALIDATION PASSED**
 
-- Checks passed: 14
+- Checks passed: 19
 - Checks failed: 0
-- Baseline comparison: Skipped
+- Documentation checks: Passed
+- Starter case checks: Passed
+- Threshold baseline check: Passed
 
-## Documentation Checks
+## 1. Documentation Checks
 
 - [PASS] STEP-1.md
 - [PASS] sensor-data-dictionary.md
 - [PASS] output-definition.md
 - [PASS] baseline-pseudocode.md
 
-## Starter Case Checks
+## 2. Starter Case Checks
 
 - [PASS] Starter cases CSV exists
-- [PASS] Required columns are present
+- [PASS] All required columns are present
 - [PASS] Scenario IDs are unique
 - [PASS] At least five starter cases are available
 - [PASS] Expected result labels are valid
@@ -29,14 +31,34 @@
 - [PASS] Air temperature is within configured bounds
 - [PASS] Process temperature is within configured bounds
 
-## Threshold Baseline Check
+## 3. Threshold Baseline Check
 
-**[SKIP]** Training dataset not found on this branch.
+- [PASS] Training sensor data contains no missing values
+- [PASS] CASE-001: NORMAL
+- [PASS] CASE-002: WARNING
+- [PASS] CASE-003: HIGH ATTENTION
+- [PASS] CASE-004: HIGH ATTENTION
 
-The baseline comparison requires `data/processed/train.csv`.
+### Calculated Training Data Thresholds
 
-## Conclusion
+| Sensor | Lower | Upper |
+|---|---:|---:|
+| Air temperature [K] | 295.800 | 304.100 |
+| Process temperature [K] | 306.499 | 313.201 |
+| Rotational speed [rpm] | 1272.990 | 2182.010 |
+| Torque [Nm] | 16.800 | 63.601 |
+| Tool wear [min] | 0.000 | 222.010 |
 
-Step 1 structural validation completed successfully with 14 checks passed and 0 checks failed.
+Thresholds are calculated using the 1st and 99th percentiles of the training data.
 
-The threshold baseline comparison remains pending until the training dataset is made available to this branch.
+These are statistical screening thresholds, not certified machine safety limits.
+
+## 4. Final Validation Summary
+
+Checks passed: 19  
+Checks failed: 0
+
+**Final Status: STEP 1 STRUCTURAL VALIDATION PASSED**
+
+The Python validation script completed successfully, and all tested starter-case baseline results matched their expected categories.
+
