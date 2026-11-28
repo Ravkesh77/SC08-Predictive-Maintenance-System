@@ -1,0 +1,7 @@
+
+Case_ID,Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Expected_Baseline_Result,Description
+CASE-001,300,310,1500,40,100,NORMAL,Normal machine operating conditions
+CASE-002,300,310,1500,75,100,WARNING,One sensor reading is expected to exceed its upper statistical threshold
+CASE-003,340,310,1500,75,100,HIGH ATTENTION,Two sensor readings are expected to exceed their upper statistical thresholds
+CASE-004,340,310,500,75,250,HIGH ATTENTION,Multiple sensor readings are expected to exceed statistical thresholds
+CASE-005,,310,1500,40,100,VALIDATION ERROR,Air temperature is missing
