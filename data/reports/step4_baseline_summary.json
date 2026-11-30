@@ -1,0 +1,37 @@
+{
+    "baseline_method": "Training-data 1st and 99th percentile",
+    "alarm_logic": "At least one abnormal sensor reading",
+    "threshold_source": "data/processed/train.csv",
+    "sensor_features": [
+        "Air temperature [K]",
+        "Process temperature [K]",
+        "Rotational speed [rpm]",
+        "Torque [Nm]",
+        "Tool wear [min]"
+    ],
+    "thresholds": {
+        "Air temperature [K]": {
+            "lower": 295.8,
+            "upper": 304.1
+        },
+        "Process temperature [K]": {
+            "lower": 306.499,
+            "upper": 313.201
+        },
+        "Rotational speed [rpm]": {
+            "lower": 1272.99,
+            "upper": 2182.01
+        },
+        "Torque [Nm]": {
+            "lower": 16.8,
+            "upper": 63.60100000000002
+        },
+        "Tool wear [min]": {
+            "lower": 0.0,
+            "upper": 222.01000000000022
+        }
+    },
+    "validation_rows": 1500,
+    "test_rows": 1500,
+    "prediction_alignment_checked": true
+}

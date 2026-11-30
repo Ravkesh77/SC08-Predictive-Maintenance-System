@@ -1,45 +1,82 @@
-# Step 3: Build and Train an ANN
+# Step 3 - Artificial Neural Network (ANN) Model
 
 ## Objective
+
 Build an Artificial Neural Network (ANN) to predict machine failures using the SC08 Predictive Maintenance System dataset.
 
 ## Input Features
-- Machine type
-- Air temperature
-- Process temperature
-- Rotational speed
-- Torque
-- Tool wear
+
+The ANN uses the following machine sensor features:
+
+- Air temperature [K]
+- Process temperature [K]
+- Rotational speed [rpm]
+- Torque [Nm]
+- Tool wear [min]
+
+Machine type is also encoded as a categorical input feature.
 
 ## Target
-`Machine failure`: 0 means no failure and 1 means failure.
+
+`Machine failure`: 0 means No Failure and 1 means Machine Failure.
 
 ## Model
-A scikit-learn MLPClassifier with hidden layers of 64 and 32 neurons. Numerical features are standardized, and machine type is one-hot encoded.
+
+A Multi-Layer Perceptron (MLP) classifier is used with two hidden layers containing 64 and 32 neurons.
+
+Numerical features are standardized, and categorical machine type data is one-hot encoded.
 
 ## Evaluation
-The model is evaluated using accuracy, precision, recall, F1-score, and a confusion matrix.
+
+The model is evaluated using:
+
+- Accuracy
+- Macro precision, recall, and F1-score
+- Machine-failure precision, recall, and F1-score
+- Confusion matrix values
+
+### Validation Results
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 97.27% |
+| Failure precision | 91.67% |
+| Failure recall | 21.57% |
+| Failure F1-score | 0.3492 |
+| True positives | 11 |
+| False positives | 1 |
+| False negatives | 40 |
+| True negatives | 1448 |
+
+### Test Results
+
+| Metric | Result |
+|---|---:|
+| Accuracy | 97.00% |
+| Failure precision | 75.00% |
+| Failure recall | 17.65% |
+| Failure F1-score | 0.2857 |
+| True positives | 9 |
+| False positives | 3 |
+| False negatives | 42 |
+| True negatives | 1446 |
 
 ## Outputs
+
 - `models/ann_machine_failure.joblib`
-- `data/reports/ann_test_predictions.csv`
-- `data/reports/ann_metrics.json`
-
-## How to Run
-Execute `python src/train_ann.py` from the project root.
-
-## Limitation
-Predictions require validation before use in real maintenance decisions.
+- `data/reports/step3_validation_predictions.csv`
+- `data/reports/step3_test_predictions.csv`
+- `data/reports/step3_ann_metrics.csv`
 
 ## Analysis of Missed Machine Failures
 
-The ANN model was evaluated using validation and test datasets. The test failure recall score was 0.549, which means the model detected approximately 55% of actual machine failures.
+The ANN model detected 9 out of 51 actual machine failures in the test dataset. Its failure recall was 17.65%.
 
-The model missed **9 actual machine failures** in the test dataset. These missed failures are known as False Negatives (FN).
+The model missed **42 actual machine failures** in the test dataset. These missed failures are known as False Negatives (FN).
 
-Overall accuracy can be misleading in machine failure prediction because the dataset may contain more normal machine records than failure records. A model can achieve high accuracy by mostly predicting No Failure while still missing actual machine failures.
+Overall accuracy can be misleading in machine failure prediction because the dataset contains more normal machine records than failure records. A model can achieve high accuracy by mostly predicting No Failure while still missing actual machine failures.
 
-One possible reason for missed failures is class imbalance, where there are fewer failure examples than normal machine examples. Other reasons may include overlapping sensor patterns and limitations of the ANN model.
+Possible reasons include class imbalance, overlapping sensor patterns, and limitations of the ANN model.
 
 The confusion matrix helps identify correctly detected failures, missed failures, and incorrect predictions.
 
