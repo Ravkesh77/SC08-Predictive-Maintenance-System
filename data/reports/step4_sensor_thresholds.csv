@@ -1,0 +1,6 @@
+Sensor,Lower 1st Percentile,Upper 99th Percentile
+Air temperature [K],295.8,304.1
+Process temperature [K],306.499,313.201
+Rotational speed [rpm],1272.99,2182.01
+Torque [Nm],16.8,63.60100000000002
+Tool wear [min],0.0,222.01000000000022
