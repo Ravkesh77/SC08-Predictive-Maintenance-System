@@ -1,0 +1,2 @@
+Air temperature [K],Process temperature [K],Rotational speed [rpm],Torque [Nm],Tool wear [min],Type,Prediction,Failure Probability (%)
+300.0,310.0,1500,40.0,100,M,No Machine Failure Detected,0.0
