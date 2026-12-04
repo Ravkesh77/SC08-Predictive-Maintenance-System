@@ -1,0 +1,30 @@
+﻿=== SC08 Step 8 Final Checks (Published Step 7 Clone) ===
+Date: 2026-12-04 23:31:36 +05:30
+Branch cloned: step-7-final-documentation
+Tested code commit (git rev-parse --short HEAD): 8c6adeb
+Python version: Python 3.13.3
+
+=== Model File Checksum ===
+models/ann_machine_failure.joblib SHA256: AC3F193E1C8E40216AF3D5F753E96E0C969A33E8836789BB336AEF182316F0A4
+app.py SHA256: 407F7B47E74D994709E639EBDD61F515FA4E81DE9859ACD53EDFF505B7AC876E
+
+=== Dependency Integrity (pip check) ===
+No broken requirements found.
+
+=== Automated Validation Tests (src/test_product_predict.py) ===
+SC08 Automated Input Validation Tests
+--------------------------------------
+Missing field: PASS - Missing input fields: Torque [Nm]
+Invalid machine type: PASS - Machine Type must be L, M, or H.
+Out-of-range temperature: PASS - Air temperature [K] must be between 295.3 and 304.4.
+
+=== Saved Step 5 CSV Parity (src/compare_step6_predictions.py) ===
+PASS: All six inputs, prediction status, and failure probability match.
+Status: No Machine Failure Detected | Failure Probability: 0.0%
+
+=== Step 8 Case Verification (product_predict.py) ===
+Normal: {'prediction': 0, 'status': 'No Machine Failure Detected', 'failure_probability': 0.0}
+Lower boundary: {'prediction': 0, 'status': 'No Machine Failure Detected', 'failure_probability': 0.0}
+Upper boundary: {'prediction': 1, 'status': 'Machine Failure Detected', 'failure_probability': 99.99}
+Invalid range (Air=290): Rejected (ValueError: Air temperature [K] must be between 295.3 and 304.4.)
+Invalid Type (Type=X): Rejected (ValueError: Machine Type must be L, M, or H.)

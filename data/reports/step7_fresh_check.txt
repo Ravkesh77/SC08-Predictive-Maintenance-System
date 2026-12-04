@@ -1,0 +1,18 @@
+﻿=== SC08 Step 7 Fresh Separate-Copy Environment Check ===
+Date: 2026-12-04 23:16:22 +05:30
+Command: .\.venv\Scripts\python.exe --version
+Python 3.13.3
+
+Command: .\.venv\Scripts\python.exe -m pip check
+No broken requirements found.
+
+Command: .\.venv\Scripts\python.exe src/test_product_predict.py
+SC08 Automated Input Validation Tests
+--------------------------------------
+Missing field: PASS - Missing input fields: Torque [Nm]
+Invalid machine type: PASS - Machine Type must be L, M, or H.
+Out-of-range temperature: PASS - Air temperature [K] must be between 295.3 and 304.4.
+
+Command: .\.venv\Scripts\python.exe src/compare_step6_predictions.py
+PASS: All six inputs, prediction status, and failure probability match.
+Status: No Machine Failure Detected | Failure Probability: 0.0%
