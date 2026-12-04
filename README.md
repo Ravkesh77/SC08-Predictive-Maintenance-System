@@ -3,7 +3,7 @@
 Machine failure prediction web application and evaluation pipeline built for the **Soft Computing** capstone workflow at **Galgotias University** (Section 33).
 
 - **Project Code:** SC08
-- **Review Branch (Step 7):** `step-7-final-documentation`
+- **Final Handover Branch (Step 8):** `step-8-final-demo` (branched from `step-7-final-documentation`)
 - **Team Members:** Deepak Chaturvedi, Ravkesh, Shubham
 - **Faculty Guide:** Bipul Shahi
 - **Repository:** `https://github.com/Ravkesh77/SC08-Predictive-Maintenance-System`
@@ -25,6 +25,7 @@ Machine failure prediction web application and evaluation pipeline built for the
 - `report/final_report.md` & `report/final_report.pdf` — Final project report
 - `presentation/project_presentation.pptx` & `presentation/project_presentation.pdf` — 8-slide project presentation
 - `docs/STEP-7.md` — Step 7 technical review, rehearsal log, and environment record
+- `docs/STEP-8.md` — Step 8 final checks, demonstration observations, contributions, and handover record
 
 ---
 
@@ -33,7 +34,7 @@ Machine failure prediction web application and evaluation pipeline built for the
 Tested with **Python 3.13.3** and the compatible direct dependencies in `requirements-step7-runtime.txt` (which match the `scikit-learn==1.9.1` and `joblib==1.6.0` runtime used by `models/ann_machine_failure.joblib`; `requirements.txt` preserves the original Python 3.14 freeze).
 
 ```powershell
-git clone --branch step-7-final-documentation https://github.com/Ravkesh77/SC08-Predictive-Maintenance-System.git
+git clone --branch step-8-final-demo https://github.com/Ravkesh77/SC08-Predictive-Maintenance-System.git
 cd SC08-Predictive-Maintenance-System
 python --version
 python -m venv .venv
@@ -71,6 +72,7 @@ python src/compare_step6_predictions.py
 ```
 
 Key evidence files:
+- `data/reports/step8_final_checks.txt` — Final published-clone checks, checksums, validation tests, and case outputs
 - `data/reports/step7_fresh_check.txt` — Fresh virtual-environment install, `pip check`, validation tests, and CSV parity log
 - `data/reports/step4_failure_and_alarm_metrics.csv` — Saved Validation/Test comparison metrics (Baseline vs. ANN)
 - `data/reports/ann_metrics.json` — Saved 6-feature ANN pipeline metrics
